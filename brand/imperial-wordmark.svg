@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120">
+<rect width="640" height="120" fill="#09090B"/>
+<path d="M18 19h68v14H32v11h45v14H32v15h54v14H18z" fill="#DFFF00"/>
+<text x="108" y="65" font-family="Arial,sans-serif" font-size="42" font-weight="900" letter-spacing="2" fill="#F4F4F0">IMPERIAL</text>
+<text x="110" y="91" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="5" fill="#00F0FF">TECHNOLOGY</text>
+</svg>
