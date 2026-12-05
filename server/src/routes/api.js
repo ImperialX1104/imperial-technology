@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { adminDb } from '../lib/supabase.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
+import { clientPodRouter, adminPodRouter } from './pods.js';
 
 const router = Router();
 const uuid = z.string().uuid();
@@ -69,6 +70,7 @@ router.post('/access-requests', async (req, res, next) => {
 });
 
 router.use(requireAuth);
+router.use(clientPodRouter);
 router.get('/me', (req, res) => res.json({ user: req.user }));
 
 router.get('/dashboard', async (req, res, next) => {
@@ -182,6 +184,7 @@ router.patch('/client/notifications/:id/read', async (req, res, next) => {
 
 // Administrator-only routes. Every mutation is validated and recorded.
 router.use('/admin', requireAdmin);
+router.use('/admin', adminPodRouter);
 router.get('/admin/access-requests', async (_req, res, next) => {
   try { const { data, error } = await adminDb.from('access_requests').select('*').order('created_at', { ascending: false }).limit(100); if (error) throw error; res.json({ requests: data || [] }); }
   catch (err) { next(err); }
